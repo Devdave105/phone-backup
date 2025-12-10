@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Contact Backup</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-address-book"></i>
+                    <span>Phone Contact Backup</span>
+                </a>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <span id="total-contacts">0 contacts</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-star"></i>
+                        <span id="favorite-contacts">0 favorites</span>
+                    </div>
+                </div>
+                
+                <div class="flex gap-2">
+                    <button class="btn btn-secondary" id="import-btn">
+                        <i class="fas fa-file-import"></i>
+                        <span class="hide-on-mobile">Import</span>
+                    </button>
+                    <button class="btn btn-secondary" id="export-btn">
+                        <i class="fas fa-file-export"></i>
+                        <span class="hide-on-mobile">Export</span>
+                    </button>
+                    <button class="btn btn-primary" id="sample-data-btn">
+                        <i class="fas fa-vial"></i>
+                        <span class="hide-on-mobile">Sample Data</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Secure Contact Backup Solution</h1>
+                    <p>Backup, manage, and export your phone contacts with ease. Your data stays securely in your browser with optional export capabilities.</p>
+                    <div class="flex gap-2">
+                        <button class="btn btn-primary" id="add-contact-hero-btn">
+                            <i class="fas fa-plus"></i>
+                            Add First Contact
+                        </button>
+                        <button class="btn btn-secondary" id="learn-more-btn">
+                            <i class="fas fa-info-circle"></i>
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <picture>
+                        <source srcset="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" media="(min-width: 768px)">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=60" alt="" loading="lazy">
+                    </picture>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Add Contact Form -->
+            <section class="add-contact-form" id="add-contact-form">
+                <h3 class="section-title">
+                    <i class="fas fa-user-plus"></i>
+                    Add New Contact
+                </h3>
+                
+                <form id="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" class="form-control" required>
+                            <div class="validation-message">Enter the contact's full name</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                            <div class="validation-message">Format: +1234567890 or 123-456-7890</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control">
+                            <div class="validation-message">Optional email address</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="avatar">Avatar URL</label>
+                            <input type="url" id="avatar" class="form-control">
+                            <div class="validation-message">Optional image URL for avatar</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row full-width">
+                        <div class="form-group">
+                            <label for="notes">Notes</label>
+                            <textarea id="notes" class="form-control" rows="3"></textarea>
+                            <div class="validation-message">Optional notes about this contact</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Save Contact
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            <i class="fas fa-undo"></i>
+                            Clear Form
+                        </button>
+                    </div>
+                </form>
+            </section>
+            
+            <!-- Search & Sort -->
+            <div class="search-sort">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="search-input" class="search-input" placeholder="Search contacts by name, phone, or email...">
+                </div>
+                
+                <div class="sort-container">
+                    <label for="sort-select">Sort by:</label>
+                    <select id="sort-select" class="sort-select">
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="date-newest">Date Added (Newest)</option>
+                        <option value="date-oldest">Date Added (Oldest)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Contact List -->
+            <section id="contact-list-section">
+                <h3 class="section-title">
+                    <i class="fas fa-address-book"></i>
+                    <span>All Contacts</span>
+                    <span id="contact-count-badge" class="badge"></span>
+                </h3>
+                
+                <div class="contact-list" id="contact-list">
+                    <!-- Contacts will be dynamically inserted here -->
+                </div>
+                
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-state-icon">
+                        <i class="fas fa-address-book"></i>
+                    </div>
+                    <h3>No contacts yet</h3>
+                    <p>Add your first contact to get started. Your contacts will be saved locally in your browser.</p>
+                    <button class="btn btn-primary" id="add-first-contact-btn">
+                        <i class="fas fa-plus"></i>
+                        Add First Contact
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>Phone Contact Backup &copy; <span id="current-year"></span>. All data stored locally in your browser.</p>
+                <p class="footer-note">Use the export feature to backup your contacts externally. Data is saved to localStorage with key: <code>contacts_backup_v1</code>.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Edit Contact Modal -->
+    <div class="modal" id="edit-modal" role="dialog" aria-labelledby="edit-modal-title" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="edit-modal-title">Edit Contact</h3>
+                <button class="modal-close" id="edit-modal-close" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-contact-form">
+                    <input type="hidden" id="edit-id">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-name">Full Name *</label>
+                            <input type="text" id="edit-name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="edit-phone">Phone Number *</label>
+                            <input type="tel" id="edit-phone" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-email">Email Address</label>
+                            <input type="email" id="edit-email" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="edit-avatar">Avatar URL</label>
+                            <input type="url" id="edit-avatar" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row full-width">
+                        <div class="form-group">
+                            <label for="edit-notes">Notes</label>
+                            <textarea id="edit-notes" class="form-control" rows="3"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row full-width">
+                        <div class="form-group">
+                            <label class="flex items-center">
+                                <input type="checkbox" id="edit-favorite">
+                                <span style="margin-left: 0.5rem;">Mark as favorite</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Save Changes
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="edit-cancel-btn">
+                            <i class="fas fa-times"></i>
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+    
+    <!-- Hidden file input for import -->
+    <input type="file" id="file-input" accept=".json" style="display: none;">
+    
+    <script src="script.js"></script>
+</body>
+</html>
